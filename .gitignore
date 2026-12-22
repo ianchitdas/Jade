@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Frontend build & caches
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+
+# Rust & Tauri
+src-tauri/target/
+src-tauri/gen/
+**/*.rs.bk
+*.pdb
+
+# Jade runtime vault metadata (e.g. sample-vault/.jade/)
+.jade/
+
+# Logs & debug output
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Scratch / temporary directories
+del/

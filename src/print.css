@@ -1,0 +1,62 @@
+.print-note {
+  position: fixed;
+  top: 0;
+  left: -200vw;
+  width: 175mm;
+  background: white;
+  color: #171717;
+  --serif: "Source Serif 4 Variable", serif;
+  --mono: "JetBrains Mono Variable", monospace;
+  --hover: #f1f4f2;
+  --line: #c6d0ca;
+  --mint: #156342;
+  font:
+    11pt/1.6 "Inter Variable",
+    sans-serif;
+  overflow-wrap: anywhere;
+  color-scheme: light;
+}
+.print-note :is(h1, h2, h3, h4, h5, h6) {
+  break-after: avoid;
+  margin: 1.2em 0 0.5em;
+}
+.print-note > :first-child {
+  margin-top: 0;
+}
+.print-note img {
+  max-height: 225mm;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  break-inside: avoid;
+}
+.print-note :is(tr, blockquote, li) {
+  break-inside: avoid;
+}
+.print-note table {
+  max-width: 100%;
+  width: 100%;
+}
+.print-note pre {
+  white-space: pre-wrap;
+  overflow: visible;
+}
+.print-note .hljs-string {
+  color: #854926;
+}
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+  body:has(.print-note) {
+    background: white;
+  }
+  body:has(.print-note) > :not(.print-note) {
+    display: none;
+  }
+  .print-note {
+    position: static;
+    width: auto;
+    print-color-adjust: exact;
+  }
+}
