@@ -6,7 +6,7 @@
 
 **A second brain for you and your AI agents.**
 
-*A local-first Markdown desktop workspace. Editing stays offline. Phase 3 adds optional AI via Ollama or your own provider key.*
+*A local-first Markdown desktop workspace. Editing stays offline. Phase 3 adds optional AI via Ollama or your own provider key*
 
 [![Tauri](https://img.shields.io/badge/Tauri-2.13-24C8D8?style=flat-square&logo=tauri&logoColor=white)](https://v2.tauri.app/)
 [![Rust](https://img.shields.io/badge/Rust-2021-DEA584?style=flat-square&logo=rust&logoColor=black)](https://www.rust-lang.org/)
