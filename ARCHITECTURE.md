@@ -14,4 +14,12 @@ The platform app config stores the last folder. Each vault stores serialized tab
 
 ## Rendering
 
-[CodeMirror](src/Editor.tsx) uses line and inline decorations for live preview without editing the underlying Markdown. Raw source is available separately. Reading uses react-markdown with GFM, math and code plugins. Raw HTML is not enabled and images are read via a restricted native command. All fonts are bundled. AI/agent processes are not part of this release.
+[CodeMirror](src/Editor.tsx) uses line and inline decorations for live preview without editing the underlying Markdown. Raw source is available separately. Reading uses react-markdown with GFM, math and code plugins. Raw HTML is not enabled and images are read via a restricted native command. All fonts are bundled.
+
+## Phase 3: optional AI
+
+[Assistant](src/Assistant.tsx) keeps prompts, credentials and results out of workspace preferences and draft storage. It displays plain text, never executes model output, and only applies a reviewed edit through CodeMirror if the original buffer still matches. Hosted requests require a separate preview and send action.
+
+[Native AI](src-tauri/src/ai.rs) exposes only model listing, retrieval and generation through the existing dispatcher. Model traffic runs on blocking workers without holding the vault mutex. Ollama uses loopback, with installed model checks. Hosted generation uses fixed HTTPS destinations, no redirects or proxy, and provider-specific authentication. No general HTTP bridge or WebView CSP expansion is needed.
+
+Retrieval snapshots catalog paths and reads validated Markdown from disk. Each passage includes its relative path for matching. The vault SQLite database caches normalized embeddings by model digest and passage hash; stale rows are pruned on hybrid retrieval. Treat vectors as sensitive derived data. Rust combines exact cosine similarity with query term coverage and keeps the strongest passage per note, up to five notes. Neither the cache nor model output is authoritative.

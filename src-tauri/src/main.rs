@@ -1,4 +1,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+mod ai;
 mod catalog;
 #[cfg(windows)]
 mod pdf;
@@ -68,6 +69,9 @@ fn open(app: &AppHandle, root: PathBuf) -> Result<Vault> {
 }
 fn run(app: AppHandle, op: String, args: Value) -> Result<Value> {
     let state = app.state::<Active>();
+    if matches!(op.as_str(), "aiRetrieve" | "aiGenerate" | "aiModels") {
+        return ai::run(&state, &op, &args);
+    }
     let mut active = state.lock().map_err(|_| "Vault unavailable")?;
     let arg = |name: &str| args[name].as_str().unwrap_or("");
     let path = arg("path");

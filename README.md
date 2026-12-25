@@ -6,7 +6,7 @@
 
 **A second brain for you and your AI agents.**
 
-*Phase 2 is an offline, local-first Markdown desktop workspace. No account, remote service, AI runtime, or agent access.*
+*A local-first Markdown desktop workspace. Editing stays offline. Phase 3 adds optional AI via Ollama or your own provider key.*
 
 [![Tauri](https://img.shields.io/badge/Tauri-2.13-24C8D8?style=flat-square&logo=tauri&logoColor=white)](https://v2.tauri.app/)
 [![Rust](https://img.shields.io/badge/Rust-2021-DEA584?style=flat-square&logo=rust&logoColor=black)](https://www.rust-lang.org/)
@@ -34,7 +34,26 @@ Jade is a fast, local-first Markdown knowledge base built on **Tauri 2**, **Rust
 You can open any existing folder of Markdown files (including an Obsidian vault), create a new vault, or launch directly into the bundled [`sample-vault`](sample-vault) to explore notes, links, tags, search, and the knowledge graph.
 
 > [!NOTE]
-> **Release Scope (Phase 2):** Phases 1 and 2 deliver the desktop shell, live/source/reading Markdown workflows, local asset handling, PDF export, full-text search, and interactive graph visualization. Local AI, semantic retrieval, writing assistance (Phase 3), and MCP/agent controls (Phase 4) are intentionally outside this release. See [ROADMAP.md](ROADMAP.md) for verified benchmarks and current limitations.
+> **Phase 3 preview:** AI is opt-in. Jade does not download models or grant agents access to your files. See [ROADMAP.md](ROADMAP.md) for verification and limitations.
+
+## Ask Jade
+
+Start [Ollama](https://ollama.com/) locally on port 11434. For the default setup, pull a chat model and a separate embedding model:
+
+```sh
+ollama pull phi4-mini
+ollama pull all-minilm
+```
+
+Open the right sidebar and choose **Ask Jade**. Click the model name to list installed models or change settings.
+
+- **Ask** searches saved Markdown and answers with numbered sources. Open a source to check a claim. Citations are generated, not verified.
+- **Write** uses the selection in Live or Source mode, or the whole active note when nothing is selected. Review the proposed Markdown before replacing text. Normal undo and autosave apply.
+- **Related** finds other notes using the beginning of the active note. No chat model or API key is needed.
+
+Hybrid search embeds the vault locally on first use and reuses vectors on subsequent searches. Turn off **Hybrid search** for keyword-only retrieval without an embedding model.
+
+For hosted generation select **Claude**, **OpenAI**, **Groq**, or **OpenRouter** and enter an API key and supported model ID. API billing can be separate from a chat subscription. Jade previews the outgoing prompt (including note paths and excerpts for Ask, or the passage for Write) before you explicitly send it. The key stays in memory until you change providers, switch vaults or close Jade. No hosted embeddings or automatic cloud fallback.
 
 ---
 
@@ -173,7 +192,7 @@ jade/
 ├── biome.json               # Biome linter configuration
 ├── ARCHITECTURE.md          # Vault boundary, persistence, search & rendering architecture
 ├── DESIGN.md                # Visual tokens, typography & layout principles
-├── ROADMAP.md               # Phase 2 delivery checklist, benchmarks & known gaps
+├── ROADMAP.md               # Phase 3 verification & known gaps
 ├── src/
 │   ├── main.tsx             # App shell, title bar, sidebars, tabs, modals & shortcuts
 │   ├── store.ts             # Zustand store, autosave queue, draft backup & IPC helpers
@@ -226,5 +245,5 @@ cargo test --manifest-path src-tauri/Cargo.toml benchmark -- --ignored --nocaptu
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — Vault security boundary, SQLite & draft persistence, Tantivy indexing, and rendering pipeline.
 - [DESIGN.md](DESIGN.md) — Visual tokens, typography, and layout principles.
-- [ROADMAP.md](ROADMAP.md) — Implemented Phase 2 scope, verification metrics, and known limitations.
+- [ROADMAP.md](ROADMAP.md) — Phase 3 scope, verification and current limitations.
 - [LICENSE](LICENSE) — Released under the **MIT License**.

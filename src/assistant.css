@@ -1,0 +1,109 @@
+.jade-tabs,
+.ai-modes {
+  display: flex;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.jade-tabs button,
+.ai-modes button {
+  flex: 1 0 auto;
+  justify-content: center;
+  padding: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  gap: 5px;
+}
+.jade-tabs [aria-pressed="true"],
+.ai-modes [aria-pressed="true"] {
+  background: var(--active);
+  color: var(--mint);
+  font-weight: 600;
+}
+.assistant,
+.assistant fieldset,
+.ai-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.assistant .ai-modes {
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+.assistant p,
+.ai-config,
+.ai-settings label {
+  color: var(--muted);
+}
+.assistant p[role="alert"] {
+  color: var(--ink);
+  border-left: 2px solid #ef9769;
+  padding-left: 10px;
+  user-select: text;
+}
+.assistant code {
+  font: 12px var(--mono);
+  color: var(--ink);
+  user-select: text;
+}
+.assistant textarea,
+.assistant input:not([type="checkbox"]),
+.assistant select {
+  background: var(--side);
+  color: var(--ink);
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px;
+  margin: 4px 0 0;
+  resize: vertical;
+}
+.assistant textarea:focus {
+  outline: 1px solid var(--mint);
+}
+.assistant .primary {
+  width: 100%;
+  justify-content: center;
+}
+.assistant button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ai-settings {
+  background: var(--raised);
+  border-radius: 7px;
+  padding: 12px;
+}
+.ai-text {
+  white-space: pre-wrap;
+  user-select: text;
+  max-height: 40vh;
+  overflow: auto;
+  margin: 10px 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.ai-source {
+  width: 100%;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 6px;
+}
+.ai-source span {
+  min-width: 0;
+}
+@media (max-width: 1000px) {
+  .jade-tabs button {
+    font-size: 12px;
+  }
+  .jade-tabs svg {
+    display: none;
+  }
+}

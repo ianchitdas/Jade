@@ -144,6 +144,10 @@ pub struct Catalog {
     body: Field,
 }
 impl Catalog {
+    pub fn paths(&self) -> Vec<String> {
+        self.entries.keys().cloned().collect()
+    }
+
     pub fn new() -> Result<Self> {
         let mut b = Schema::builder();
         let path = b.add_text_field("path", STRING | STORED);

@@ -8,6 +8,7 @@ import { useState, useEffect, type CSSProperties, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { Palette, Relations, Network, daily } from "./Knowledge";
+import { Assistant } from "./Assistant";
 import {
   Calendar,
   Waypoints,
@@ -706,11 +707,10 @@ function App() {
               </footer>
             )}
           </main>
-          {right && (
-            <aside className="right">
-              <Resize />
-              <h2>Connections</h2>
-              {cur && (
+          <aside className="right" hidden={!right}>
+            <Resize />
+            <Assistant key={root}>
+              {right && cur && (
                 <>
                   <Relations
                     path={cur}
@@ -722,8 +722,8 @@ function App() {
                   <Outline path={cur} />
                 </>
               )}
-            </aside>
-          )}
+            </Assistant>
+          </aside>
         </>
       )}
       {menu && (
