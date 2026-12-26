@@ -235,11 +235,3 @@ Run the optional Rust Tantivy search benchmark:
 cargo test --manifest-path src-tauri/Cargo.toml benchmark -- --ignored --nocapture
 ```
 
----
-
-## Documentation & License
-
-- [ARCHITECTURE.md](ARCHITECTURE.md) — Vault security boundary, SQLite & draft persistence, Tantivy indexing, and rendering pipeline.
-- [DESIGN.md](DESIGN.md) — Visual tokens, typography, and layout principles.
-- [ROADMAP.md](ROADMAP.md) — Phase 3 scope, verification and current limitations.
-- [LICENSE](LICENSE) — Released under the **MIT License**.
