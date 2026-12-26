@@ -185,14 +185,10 @@ On Windows, this outputs `src-tauri/target/release/jade.exe` (requires WebView2 
 ```text
 jade/
 ├── icon.png                 # Application icon
-├── layout.png               # UI design reference
 ├── index.html               # Frontend entry HTML
 ├── package.json             # Frontend dependencies & scripts
 ├── vite.config.ts           # Vite + React + Tailwind v4 config
-├── biome.json               # Biome linter configuration
-├── ARCHITECTURE.md          # Vault boundary, persistence, search & rendering architecture
-├── DESIGN.md                # Visual tokens, typography & layout principles
-├── ROADMAP.md               # Phase 3 verification & known gaps
+├── biome.json               # Biome linter configuration                        
 ├── src/
 │   ├── main.tsx             # App shell, title bar, sidebars, tabs, modals & shortcuts
 │   ├── store.ts             # Zustand store, autosave queue, draft backup & IPC helpers
