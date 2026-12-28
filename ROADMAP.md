@@ -11,6 +11,11 @@ The [Ask Jade sidebar](README.md#ask-jade) supports local Ollama chat and embedd
 - Separately exercised both live tests on temporary vaults: local phi4-mini answered a grounded question, and all-minilm on a temporary Ollama server retrieved a semantic match across repeated searches and a Markdown edit. Run individually with the model prerequisites in [ai.rs](src-tauri/src/ai.rs) and the test filter followed by `-- --ignored`.
 - Browser smoke checks with simulated desktop calls: related results, applying a writing suggestion, rejecting a stale edit, previewing a hosted prompt before sending, and checking that the dummy key was absent from local storage.
 
+### README verification — 2026-12-25
+
+- Simplified the setup and optional AI instructions. `pnpm build` passed with a large chunk warning. `pnpm lint` and all 3 tests in `pnpm test` passed.
+- On stable Rust, `cargo test --manifest-path src-tauri/Cargo.toml` passed 6 tests. The benchmark and 2 live model tests were skipped. Desktop launch and model setup were not retested.
+
 ### Remaining gaps
 
 - Verify real hosted accounts, provider-specific model compatibility and packaged desktop behavior. No billable provider requests were made. Keys and model choices do not persist across restarts.

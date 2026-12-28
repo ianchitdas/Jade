@@ -27,6 +27,10 @@
 
 ---
 
+<p align="center">
+  <img src="screenshot.jpg" alt="Jade workspace screenshot" width="880" />
+</p>
+
 ## Overview
 
 Jade is a fast, local-first Markdown knowledge base built on **Tauri 2**, **Rust**, **React**, and **CodeMirror 6**. Plain UTF-8 Markdown files on disk—not a proprietary database or search index—are always the source of truth.
@@ -186,6 +190,7 @@ On Windows, this outputs `src-tauri/target/release/jade.exe` (requires WebView2 
 jade/
 ├── icon.png                 # Application icon
 ├── layout.png               # UI design reference
+├── screenshot.jpg           # Workspace preview screenshot
 ├── index.html               # Frontend entry HTML
 ├── package.json             # Frontend dependencies & scripts
 ├── vite.config.ts           # Vite + React + Tailwind v4 config
