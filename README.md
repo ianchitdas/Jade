@@ -61,26 +61,6 @@ For hosted generation select **Claude**, **OpenAI**, **Groq**, or **OpenRouter**
 
 ---
 
-## Tech Stack
-
-| Layer | Technology | Version | Purpose |
-| :--- | :--- | :--- | :--- |
-| **Desktop Runtime** | [Tauri](https://v2.tauri.app/) & `tauri-plugin-dialog` | `2.13` / `2` | Native desktop window, custom title bar controls, IPC commands, and native file/folder dialogs |
-| **Backend Language** | [Rust](https://www.rust-lang.org/) | Edition `2021` | Blocking vault operations, filesystem boundary checks, indexing, and PDF printing |
-| **Frontend UI** | [React](https://react.dev/) & [TypeScript](https://www.typescriptlang.org/) | `19.3.1` / `7.1.2` | Strict TypeScript UI components, workspace tabs, split panes, and modals |
-| **State Management** | [Zustand](https://zustand-demo.pmnd.rs/) | `5.1.0` | Workspace preferences, open tabs, autosave debouncing, conflict tracking, and draft backup |
-| **Styling & Motion** | [Tailwind CSS](https://tailwindcss.com/), [Motion](https://motion.dev/), [Lucide React](https://lucide.dev/) | `4.3.5` / `15.0.3` / `1.94.0` | Light/dark design tokens, compact UI controls, subtle transitions, and vector icons |
-| **Bundled Typography** | Inter, Source Serif 4, JetBrains Mono (`@fontsource-variable/*`) | `5.3.x` | Offline-bundled UI sans, editorial headings, and monospace code fonts |
-| **Editor Engine** | [CodeMirror 6](https://codemirror.net/) (`@codemirror/*`, `@lezer/markdown`) | `6.x` / `1.8.3` | Live Preview decorations, raw Source mode, `/` slash commands, `[[` link completion, find/replace |
-| **Reading & Math** | `react-markdown`, `remark-gfm`, `remark-frontmatter`, `remark-math`, `rehype-katex`, [KaTeX](https://katex.org/), `rehype-highlight` | `10.1.0` / `0.19.1` | GFM tables/tasks, YAML frontmatter handling, LaTeX math equations, syntax highlighting, safe rendering |
-| **Full-Text Search** | [Tantivy](https://github.com/quickwit-oss/tantivy) | `0.25` | In-memory full-text note indexing with ranked search snippets |
-| **Graph Visualization** | [Sigma.js](https://www.sigmajs.org/), [Graphology](https://graphology.github.io/), `graphology-layout-forceatlas2` | `3.0.2` / `0.26.0` / `0.10.1` | Interactive WebGL node/edge graph with ForceAtlas2 layout computed in a dedicated Web Worker |
-| **Persistence & Integrity** | [SQLite](https://www.sqlite.org/) (`rusqlite`), [BLAKE3](https://github.com/BLAKE3-team/BLAKE3), `notify`, `walkdir`, `tempfile` | `0.37` / `1` / `8` / `2` / `3` | Per-vault workspace state, revision-checked atomic writes, image deduplication, and filesystem watching |
-| **Windows PDF Export** | `webview2-com` & `windows-core` | `0.39` / `0.62` | Native WebView2 `PrintToPdf` export with atomic persistence via `tempfile` |
-| **Build & Quality** | [Vite](https://vite.dev/), [Biome](https://biomejs.dev/), [pnpm](https://pnpm.io/) | `8.4.5` / `2.6.11` / `10` | Fast bundling, strict `tsc --noEmit` checking, linting, and Node test runner |
-
----
-
 ## Features
 
 ### Vaults, Workspace & Organization
